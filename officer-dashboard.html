@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Dashboard | SevaSetu</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/officer.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-box">
+                    <img src="assets/logo.png" alt="SevaSetu Logo" style="width: 100%; height: 100%; object-fit: contain;">
+                </div>
+                <span class="logo-text" style="color: white; margin-left: 10px;">SevaSetu</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" /><rect x="14" y="3" width="7" height="5" /><rect x="14" y="12" width="7" height="9" /><rect x="3" y="16" width="7" height="5" /></svg>
+                    <span>My Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></svg>
+                    <span>Assigned Complaints</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                    <span>Resolved Complaints</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                    <span>My Profile</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="divider" style="background: rgba(255,255,255,0.1); margin: 0 0 10px 0;"></div>
+                <a href="#" id="logout-btn" class="nav-item logout">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <h2 class="page-title">Officer Dashboard</h2>
+                </div>
+                <div class="top-bar-right">
+                    <div class="officer-info">
+                        <span id="officer-name-display" class="user-name">Ramesh Kumar</span>
+                        <span id="officer-dept-badge" class="badge badge-blue"
+                            style="margin: 0 15px; font-size: 11px;">Water Board</span>
+                    </div>
+                    <div class="vertical-divider"></div>
+                    <div class="user-profile">
+                        <div id="officer-avatar" class="avatar">RK</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-body">
+                <!-- Stats Row -->
+                <div class="stats-grid">
+                    <div class="stat-card card blue">
+                        <div class="stat-info">
+                            <span class="label-text">Assigned to Me</span>
+                            <h3 id="stat-assigned" class="count-up">0</h3>
+                        </div>
+                        <div class="stat-icon" style="color: var(--primary-blue)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></svg>
+                        </div>
+                    </div>
+                    <div class="stat-card card orange">
+                        <div class="stat-info">
+                            <span class="label-text">In Progress</span>
+                            <h3 id="stat-progress" class="count-up">0</h3>
+                        </div>
+                        <div class="stat-icon" style="color: var(--warning-orange)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" /></svg>
+                        </div>
+                    </div>
+                    <div class="stat-card card green">
+                        <div class="stat-info">
+                            <span class="label-text">Resolved by Me</span>
+                            <h3 id="stat-resolved" class="count-up">0</h3>
+                        </div>
+                        <div class="stat-icon" style="color: var(--success-green)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                        </div>
+                    </div>
+                    <div class="stat-card card blue">
+                        <div class="stat-info">
+                            <span class="label-text">Avg Resolution Time</span>
+                            <h3>1.2 days</h3>
+                        </div>
+                        <div class="stat-icon" style="color: var(--primary-blue)">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Section -->
+                <div class="table-container card">
+                    <div class="table-header">
+                        <h3>My Assigned Complaints</h3>
+                        <div class="table-actions">
+                            <select id="status-filter">
+                                <option value="All">All Status</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Assigned">Assigned</option>
+                            </select>
+                            <div class="table-search">
+                                <input type="text" id="table-search-input" placeholder="Search by ID or Area...">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="complaints-table">
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Problem</th>
+                                    <th>Area</th>
+                                    <th>Date</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="complaints-tbody">
+                                <!-- Data rows will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Slide-in Detail Panel -->
+    <div id="detail-panel" class="panel-overlay">
+        <div class="detail-panel">
+            <div class="panel-header">
+                <h3>Complaint Details</h3>
+                <button class="close-panel">&times;</button>
+            </div>
+            <div class="panel-content">
+                <div class="detail-row">
+                    <span class="label-text">COMPLAINT ID</span>
+                    <p id="detail-id" style="font-weight: 700; color: var(--dark-text);"></p>
+                </div>
+                <div class="detail-grid-small">
+                    <div class="detail-row">
+                        <span class="label-text">CITIZEN NAME</span>
+                        <p id="detail-name"></p>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label-text">MOBILE</span>
+                        <p id="detail-mobile"></p>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <span class="label-text">PROBLEM DESCRIPTION</span>
+                    <p id="detail-desc" style="font-size: 14px; line-height: 1.6;"></p>
+                </div>
+                <div class="detail-grid-small">
+                    <div class="detail-row">
+                        <span class="label-text">AREA</span>
+                        <p id="detail-area"></p>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label-text">SUBMITTED ON</span>
+                        <p id="detail-date"></p>
+                    </div>
+                </div>
+
+                <div class="detail-row" id="evidence-container" style="display:none; margin-top:15px;">
+                    <span class="label-text">ATTACHED EVIDENCE</span>
+                    <div style="margin-top:10px;">
+                        <img id="detail-evidence" src="" alt="Evidence" style="max-width: 100%; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer;" onclick="window.open(this.src)">
+                    </div>
+                </div>
+
+                <div class="divider" style="margin: 20px 0;"></div>
+
+                <div class="update-section">
+                    <span class="label-text">ADD RESPONSE / UPDATE STATUS</span>
+                    <textarea id="update-note" placeholder="Add your response or resolution notes..."
+                        class="panel-textarea"></textarea>
+                    <div class="update-actions">
+                        <select id="update-status-select" class="panel-select">
+                            <option value="In Progress">Keep In Progress</option>
+                            <option value="Resolved">Mark as Resolved</option>
+                        </select>
+                        <button id="save-update-btn" class="btn-primary" style="width: 100%; margin-top: 15px;">Save
+                            Update</button>
+                    </div>
+                </div>
+
+                <div class="divider" style="margin: 20px 0;"></div>
+
+                <div class="timeline-small">
+                    <span class="label-text">HISTORY</span>
+                    <div id="panel-timeline" class="mini-timeline">
+                        <!-- History items -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/officer.js"></script>
+</body>
+
+</html>

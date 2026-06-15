@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint | SevaSetu</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/track.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <div class="logo-box">
+                <img src="assets/logo.png" alt="SevaSetu Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <span class="logo-text">SevaSetu</span>
+        </div>
+        <div class="mobile-toggle" style="display:flex; align-items:center; justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="submit-complaint.html" class="nav-link">Submit Complaint</a>
+            <a href="track-complaint.html" class="nav-link active">Track Complaint</a>
+            <a href="social-monitor.html" class="nav-link">Social Monitor</a>
+            <a href="index.html" class="nav-link">Officer Login</a>
+            <a href="index.html" class="nav-link">Admin Login</a>
+        </div>
+    </nav>
+
+    <main class="track-page">
+        <section class="hero-header fade-in">
+            <div class="container">
+                <h1>Track Your Complaint Status</h1>
+                <p>Enter your details below to check the real-time progress of your submitted grievance.</p>
+ 
+                <div class="search-bar-container" id="search-container">
+                    <div class="search-bar">
+                        <span class="search-icon" style="display:flex; align-items:center;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--muted-gray-text);"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                        </span>
+                        <input type="text" id="track-input" placeholder="Enter your Complaint ID or Mobile Number">
+                        <button id="track-btn" class="track-btn-main">Track Status →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <section class="results-section">
+            <div class="container">
+                <!-- No Results State -->
+                <div id="no-results" class="no-results card">
+                    <div class="no-results-icon" style="color: var(--muted-gray-text); display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                    </div>
+                    <h3>No complaint found</h3>
+                    <p>We couldn't find any complaint matching that ID or Mobile Number. Please double check and try
+                        again.</p>
+                </div>
+
+                <!-- Complaint Details Card (Hidden by default) -->
+                <div id="complaint-card" class="complaint-card card">
+                    <div class="card-section section-status">
+                        <div class="id-group">
+                            <span class="label-text">COMPLAINT ID</span>
+                            <h2 id="display-id">GD-2024-04821</h2>
+                        </div>
+                        <div id="status-badge" class="status-badge" style="display:inline-flex; align-items:center;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" /></svg>In Progress
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="card-section section-details">
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <span class="label-text">PROBLEM</span>
+                                <div class="detail-value" id="display-desc">No water supply — Banjara Hills Zone 4</div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label-text">DEPARTMENT</span>
+                                <div class="detail-value">
+                                    <span id="dept-icon" style="display:inline-flex; align-items:center; vertical-align:middle; margin-right:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2" /><line x1="9" y1="22" x2="9" y2="16" /><line x1="15" y1="22" x2="15" y2="16" /><line x1="9" y1="16" x2="15" y2="16" /></svg></span>
+                                    <span id="display-dept">Water Board</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label-text">SUBMITTED ON</span>
+                                <div class="detail-value" id="display-date">14 April 2025</div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label-text">OFFICER ASSIGNED</span>
+                                <div class="detail-value">
+                                    <span id="officer-icon" style="display:inline-flex; align-items:center; vertical-align:middle; margin-right:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg></span>
+                                    <span id="display-officer">Ramesh Kumar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- AI Insights Section -->
+                    <div class="card-section section-ai" id="ai-insights-section"
+                        style="display: none; background: #f8f9ff; padding: 20px; border-radius: 8px;">
+                        <span class="label-text" style="color: var(--primary-blue); display:inline-flex; align-items:center; gap:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" /></svg>AI INSIGHTS</span>
+                        <div class="details-grid" style="margin-top: 12px; gap: 15px;">
+                            <div class="detail-item" style="grid-column: span 2;">
+                                <span class="label-text">ANALYSIS SUMMARY</span>
+                                <div class="detail-value" id="ai-analysis" style="font-size: 13px; line-height: 1.5;">
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label-text">CLASSIFICATION</span>
+                                <div class="detail-value" id="ai-class" style="font-size: 13px; font-weight: 600;">
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label-text">CLUSTER TAG</span>
+                                <div class="detail-value" id="ai-cluster" style="font-size: 13px; font-weight: 600;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="card-section section-timeline">
+                        <span class="label-text">STATUS TIMELINE</span>
+                        <div class="timeline-container" id="timeline-container">
+                            <!-- Timeline items will be injected here -->
+                        </div>
+                    </div>
+
+                    <div class="resolution-banner" id="resolution-banner" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary-blue);"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
+                        <span>Expected resolution by:</span>
+                        <strong id="display-resolution">16 April 2025</strong>
+                    </div>
+
+                    <!-- AI Resolution Predictor (Phase 6) -->
+                    <div id="ai-predict-section" style="display:none; margin-top: 20px; background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border: 1.5px solid #c7d2fe; border-radius: 14px; padding: 20px;">
+                        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+                            <span style="display: flex; align-items: center; justify-content: center; color: #3730a3;">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2" /><circle cx="12" cy="5" r="2" /><path d="M12 7v4" /><line x1="8" y1="16" x2="8" y2="16" /><line x1="16" y1="16" x2="16" y2="16" /></svg>
+                            </span>
+                            <div>
+                                <div style="font-weight:700; font-size:14px; color:#3730a3;">AI Resolution Prediction</div>
+                                <div style="font-size:12px; color:#6366f1;">Powered by Gemini 2.5 Flash</div>
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:14px;">
+                            <div style="background:white; border-radius:10px; padding:14px; text-align:center; box-shadow:0 2px 8px rgba(99,102,241,0.1);">
+                                <div style="font-size:11px; font-weight:600; color:#6b7280; margin-bottom:6px;">ESTIMATED TIME</div>
+                                <div id="predict-days" style="font-size:22px; font-weight:800; color:#3730a3;">...</div>
+                            </div>
+                            <div style="background:white; border-radius:10px; padding:14px; text-align:center; box-shadow:0 2px 8px rgba(99,102,241,0.1);">
+                                <div style="font-size:11px; font-weight:600; color:#6b7280; margin-bottom:6px;">CONFIDENCE</div>
+                                <span id="predict-confidence" class="predict-confidence-badge">Loading</span>
+                            </div>
+                        </div>
+                        <div style="background:white; border-radius:10px; padding:12px 16px; box-shadow:0 2px 8px rgba(99,102,241,0.1);">
+                            <div style="font-size:11px; font-weight:600; color:#6b7280; margin-bottom:6px; display:flex; align-items:center; gap:4px;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #f59e0b;"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-7 7c0 2.22 1.2 4.16 3 5.2V17h8v-2.8a7.03 7.03 0 0 0 3-5.2 7 7 0 0 0-7-7z" /></svg>
+                                <span>AI SUGGESTION</span>
+                            </div>
+                            <div id="predict-suggestion" style="font-size:13.5px; color:#1e293b; line-height:1.5;">Calculating your estimate...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <p>© 2024 Government of India. All rights reserved. Managed by Department of Administrative Reforms &
+                    Public Grievances.</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Help Desk</a>
+                </div>
+                <a href="#" class="footer-link">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Widget -->
+    <div id="chatbot-widget">
+        <button id="chatbot-toggle" class="chatbot-toggle-btn" aria-label="Open AI Assistant" style="padding:0; display:flex; align-items:center; justify-content:center;">
+            <span id="chatbot-toggle-icon" style="display:flex; align-items:center; justify-content:center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+            </span>
+            <span class="chatbot-pulse"></span>
+        </button>
+        <div id="chatbot-panel" class="chatbot-panel">
+            <div class="chatbot-header">
+                <div class="chatbot-avatar" style="background: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: white;"><rect x="3" y="11" width="18" height="10" rx="2" /><circle cx="12" cy="5" r="2" /><path d="M12 7v4" /><line x1="8" y1="16" x2="8" y2="16" /><line x1="16" y1="16" x2="16" y2="16" /></svg>
+                </div>
+                <div>
+                    <div class="chatbot-title">Setu AI Assistant</div>
+                    <div class="chatbot-status">Online · SevaSetu Portal</div>
+                </div>
+                <button id="chatbot-close" style="display:flex; align-items:center; justify-content:center;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                </button>
+            </div>
+            <div id="chatbot-messages" class="chatbot-messages"></div>
+            <div class="chatbot-input-area">
+                <input type="text" id="chatbot-input" placeholder="Ask me anything..." autocomplete="off" />
+                <button id="chatbot-send" style="display:flex; align-items:center; justify-content:center;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/track.js?v=2"></script>
+    <script src="js/chatbot.js?v=1"></script>
+</body>
+
+</html>
